@@ -1,84 +1,159 @@
 # Human Factors Lab (HF LAB)
 
-## Project Description
+Landing page y laboratorio experimental enfocado en factores humanos, experiencia de usuario y accesibilidad.
 
-[PLACEHOLDER: Brief project description]
+---
 
-## Prerequisites
+# Stack Tecnológico
 
-- Node.js: [PLACEHOLDER: required version]
-- npm/yarn/pnpm: [PLACEHOLDER: package manager]
-- Docker: [PLACEHOLDER: required version]
-- Docker Compose: [PLACEHOLDER: required version]
+- React
+- Vite
+- TypeScript
+- Docker
+- Docker Compose
 
-## Installation
+---
 
-```bash
-# 1) Clone repository
-[PLACEHOLDER: git clone command]
+# Prerrequisitos
 
-# 2) Enter project directory
-[PLACEHOLDER: cd command]
+Instalar:
 
-# 3) Install dependencies
-[PLACEHOLDER: install command]
-```
+- Node.js 20+
+- npm 10+
+- Docker
+- Docker Compose
 
-## Docker Usage
-
-```bash
-# Build containers
-[PLACEHOLDER: docker compose build command]
-
-# Start services
-[PLACEHOLDER: docker compose up command]
-
-# Stop services
-[PLACEHOLDER: docker compose down command]
-```
-
-## Local Development
+Verificar instalación:
 
 ```bash
-# Start local dev server
-[PLACEHOLDER: local dev command]
-
-# Access app
-[PLACEHOLDER: local URL]
+node -v
+npm -v
+docker -v
+docker compose version
 ```
 
-## Project Structure
+---
+
+# Instalación Local
+
+Clonar repositorio:
+
+```bash
+git clone https://github.com/RubenFuquene/factoreshumanosproject.git
+
+cd factoreshumanosproject
+```
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+Ejecutar:
+
+```bash
+npm run dev
+```
+
+Aplicación disponible en:
 
 ```text
-HF LAB/
-├── src/
-│   ├── components/
-│   ├── layouts/
-│   ├── pages/
-│   ├── hooks/
-│   ├── services/
-│   ├── styles/
-│   ├── assets/
-│   ├── routes/
-│   └── types/
-├── [PLACEHOLDER: other root files/folders]
-└── [PLACEHOLDER: other root files/folders]
+http://localhost:5173
 ```
 
-## Scripts
+---
 
-- `dev`: [PLACEHOLDER: script description]
-- `build`: [PLACEHOLDER: script description]
-- `preview`: [PLACEHOLDER: script description]
-- `lint`: [PLACEHOLDER: script description]
-- [PLACEHOLDER: additional scripts]
+# Desarrollo con Docker
 
-## Contribution Workflow
+Levantar ambiente de desarrollo:
 
-1. [PLACEHOLDER: Create/select branch naming convention]
-2. [PLACEHOLDER: Implement changes]
-3. [PLACEHOLDER: Run validation commands]
-4. [PLACEHOLDER: Commit message convention]
-5. [PLACEHOLDER: Push branch]
-6. [PLACEHOLDER: Open pull request process]
-7. [PLACEHOLDER: Review and merge criteria]
+```bash
+docker compose up --build
+```
+
+Abrir:
+
+```text
+http://localhost:5173
+```
+
+Detener:
+
+```bash
+docker compose down
+```
+
+---
+
+# Producción Docker
+
+Construir imagen:
+
+```bash
+docker compose --profile prod up --build
+```
+
+Abrir:
+
+```text
+http://localhost:8080
+```
+
+---
+
+# Estructura del Proyecto
+
+```text
+src/
+├── components/
+├── layouts/
+├── pages/
+├── hooks/
+├── services/
+├── styles/
+├── assets/
+├── routes/
+├── types/
+```
+
+---
+
+# Scripts Disponibles
+
+```bash
+npm run dev
+```
+
+Inicia entorno local.
+
+```bash
+npm run build
+```
+
+Genera build de producción.
+
+```bash
+npm run preview
+```
+
+Previsualiza build local.
+
+```bash
+npm run lint
+```
+
+Ejecuta validaciones.
+
+---
+
+# Convención de Commits
+
+Ejemplos:
+
+```text
+feat: add navbar component
+refactor: migrate hero section
+fix: docker dev environment
+docs: update readme
+```
