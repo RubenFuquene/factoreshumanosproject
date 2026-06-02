@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HF LAB – Human Factors Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+    ============================================================ */
+    :root {
+      /* Colors */
+      --color-bg-primary:   #0f111a;
+      --color-bg-panel:     #1a1d2e;
+      --color-bg-elevated:  #24283b;
+      --color-text-primary: #e6e6e6;
+      --color-text-secondary: #a0a3bd;
+      --color-accent-cyan:  #00f5d4;
+      --color-accent-magenta: #ff006e;
+      --color-accent-warning: #f9c74f;
+      --color-border-cyan:  rgba(0, 245, 212, 0.3);
+      --color-border-magenta: rgba(255, 0, 110, 0.4);
+      --color-border-warning: rgba(249, 199, 79, 0.4);
+      --color-icon-cyan:    rgba(0, 245, 212, 0.6);
+      --color-icon-magenta: rgba(255, 0, 110, 0.7);
+
+      /* Spacing */
+      --space-4:  4px;
+      --space-8:  8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-40: 40px;
+      --space-80: 80px;
+
+      /* Font sizes */
+      --fs-16: 16px;
+      --fs-24: 24px;
+      --fs-32: 32px;
+      --fs-48: 48px;
+
+      /* Radii */
+      --radius-card: 12px;
+      --radius-btn:  8px;
+    }
+
+    /* ============================================================
+       RESET / BASE
+    ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg-primary);
+      color: var(--color-text-primary);
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      padding: 0;
+    }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+    ============================================================ */
+    .page {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-80);
+      padding: var(--space-40) 0;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .navbar {
+      background-color: var(--color-bg-primary);
+      border: 1px solid var(--color-border-cyan);
+      height: 80px;
+      display: flex;
+      align-items: center;
+      padding: 0 var(--space-80);
+      gap: var(--space-10);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      margin: 0;
+      /* Reset page gap for navbar */
+    }
+
+    .navbar__brand {
+      flex: 1 0 0;
+      font-size: var(--fs-24);
+      font-weight: 500;
+      color: var(--color-accent-cyan);
+      line-height: normal;
+    }
+
+    .navbar__nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-32);
+      height: 50px;
+      padding: var(--space-10);
+      overflow: hidden;
+    }
+
+    .navbar__nav-link {
+      font-size: var(--fs-16);
+      font-weight: 900;
+      color: var(--color-text-secondary);
+      line-height: normal;
+      white-space: nowrap;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      transition: color 0.2s;
+    }
+
+    .navbar__nav-link:hover {
+      color: var(--color-accent-cyan);
+    }
+
+    /* Hamburger */
+    .navbar__hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .navbar__hamburger-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-accent-cyan);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .navbar__hamburger[aria-expanded="true"] .navbar__hamburger-line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile menu */
+    .navbar__mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background-color: var(--color-bg-primary);
+      border-bottom: 1px solid var(--color-border-cyan);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+
+    .navbar__mobile-menu.is-open {
+      max-height: 300px;
+      padding: var(--space-16) var(--space-24);
+      gap: var(--space-16);
+    }
+
+    .navbar__mobile-link {
+      font-size: var(--fs-16);
+      font-weight: 900;
+      color: var(--color-text-secondary);
+      font-family: inherit;
+      line-height: normal;
+      cursor: pointer;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: var(--space-8) 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+
+    .navbar__mobile-link:last-child {
+      border-bottom: none;
+    }
+
+    .navbar__mobile-link:hover {
+      color: var(--color-accent-cyan);
+    }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      min-height: 800px;
+      padding: var(--space-40) var(--space-10);
+      overflow: hidden;
+    }
+
+    .hero__title {
+      font-size: var(--fs-48);
+      font-weight: 700;
+      color: #e6e6e6;
+      line-height: normal;
+      text-align: center;
+    }
+
+    .hero__subtitle {
+      font-size: var(--fs-32);
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      line-height: normal;
+      text-align: center;
+      max-width: 800px;
+    }
+
+    .hero__buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-10);
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       BUTTONS
+    ============================================================ */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 12px 24px;
+      border-radius: var(--radius-btn);
+      font-size: var(--fs-16);
+      font-weight: 700;
+      line-height: normal;
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.2s;
+      overflow: hidden;
+    }
+
+    .btn:hover {
+      opacity: 0.88;
+    }
+
+    .btn--cyan {
+      background: var(--color-accent-cyan);
+      color: var(--color-bg-primary);
+      min-width: 200px;
+    }
+
+    .btn--outline-cyan {
+      background: transparent;
+      color: var(--color-accent-cyan);
+      border: 1px solid var(--color-accent-cyan);
+      min-width: 200px;
+    }
+
+    .btn--magenta {
+      background: var(--color-accent-magenta);
+      color: var(--color-bg-primary);
+    }
+
+    .btn--warning {
+      background: var(--color-accent-warning);
+      border: 1px solid var(--color-accent-cyan);
+      color: var(--color-bg-elevated);
+    }
+
+    /* ============================================================
+       SECTIONS
+    ============================================================ */
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-32);
+      min-height: 800px;
+      padding: var(--space-10) var(--space-80);
+      overflow: hidden;
+    }
+
+    .section__title {
+      font-size: var(--fs-32);
+      font-weight: 600;
+      color: #e6e6e6;
+      line-height: normal;
+    }
+
+    /* ============================================================
+       CARD GRIDS
+    ============================================================ */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+      justify-content: flex-start;
+      padding: var(--space-10);
+      overflow: hidden;
+    }
+
+    /* ============================================================
+       CARDS
+    ============================================================ */
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 320px;
+      height: 260px;
+      padding: 24px;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0px 8px 24px 0px black;
+      flex-shrink: 0;
+    }
+
+    .card--cyan {
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border-cyan);
+    }
+
+    .card--magenta {
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border-magenta);
+    }
+
+    .card--warning {
+      background-color: var(--color-bg-panel);
+      border: 1px solid var(--color-border-warning);
+      height: auto; /* analysis cards have variable height */
+    }
+
+    .card__icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .card__icon--cyan    { background-color: var(--color-icon-cyan); }
+    .card__icon--magenta { background-color: var(--color-icon-magenta); }
+    .card__icon--warning { background-color: var(--color-accent-warning); }
+
+    .card__title {
+      font-size: var(--fs-24);
+      font-weight: 500;
+      color: var(--color-text-primary);
+      line-height: normal;
+      white-space: nowrap;
+    }
+
+    .card__title--wrap {
+      white-space: normal;
+    }
+
+    .card__desc {
+      font-size: var(--fs-16);
+      font-weight: 900;
+      color: var(--color-text-secondary);
+      line-height: normal;
+      max-width: 263px;
+    }
+
+    .card__btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      padding: 12px 24px;
+      border-radius: var(--radius-btn);
+      font-size: var(--fs-16);
+      font-weight: 700;
+      line-height: normal;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      width: fit-content;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .card__btn:hover {
+      opacity: 0.85;
+    }
+
+    .card__btn--cyan {
+      background: var(--color-accent-cyan);
+      color: var(--color-bg-primary);
+    }
+
+    .card__btn--magenta {
+      background: var(--color-accent-magenta);
+      color: var(--color-bg-primary);
+      overflow: hidden;
+    }
+
+    .card__btn--warning {
+      background: var(--color-accent-warning);
+      color: var(--color-bg-elevated);
+      border: 1px solid var(--color-accent-cyan);
+      position: relative;
+    }
+
+    /* ============================================================
+       RESPONSIVE – TABLET (max-width: 1024px)
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .navbar {
+        padding: 0 var(--space-32);
+      }
+
+      .navbar__nav {
+        display: none;
+      }
+
+      .navbar__hamburger {
+        display: flex;
+      }
+
+      .navbar__mobile-menu {
+        display: flex;
+      }
+
+      .section {
+        padding: var(--space-10) var(--space-32);
+        min-height: auto;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: var(--space-40) var(--space-32);
+      }
+
+      .hero__subtitle {
+        font-size: 26px;
+        max-width: 100%;
+      }
+
+      .card-grid {
+        justify-content: center;
+      }
+    }
+
+    /* ============================================================
+       RESPONSIVE – MOBILE (max-width: 768px)
+    ============================================================ */
+    @media (max-width: 768px) {
+      .page {
+        gap: var(--space-40);
+        padding: var(--space-24) 0;
+      }
+
+      .navbar {
+        padding: 0 var(--space-24);
+        height: 64px;
+      }
+
+      .navbar__brand {
+        font-size: 20px;
+      }
+
+      .hero {
+        padding: var(--space-32) var(--space-24);
+        gap: 20px;
+      }
+
+      .hero__title {
+        font-size: 32px;
+      }
+
+      .hero__subtitle {
+        font-size: 20px;
+      }
+
+      .hero__buttons {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+        padding: 0;
+      }
+
+      .btn--cyan,
+      .btn--outline-cyan {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .section {
+        padding: var(--space-10) var(--space-24);
+        gap: var(--space-24);
+        min-height: auto;
+      }
+
+      .section__title {
+        font-size: 26px;
+      }
+
+      .card-grid {
+        flex-direction: column;
+        align-items: center;
+        padding: 0;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+      }
+
+      .card--cyan,
+      .card--magenta {
+        height: auto;
+      }
+
+      .card__title {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <header>
+    <nav class="navbar" aria-label="Navegación principal">
+      <p class="navbar__brand">HF LAB</p>
+
+      <!-- Desktop nav -->
+      <div class="navbar__nav" role="list">
+        <button class="navbar__nav-link" role="listitem">Conceptos</button>
+        <button class="navbar__nav-link" role="listitem">Laboratorio</button>
+        <button class="navbar__nav-link" role="listitem">Análisis</button>
+        <button class="navbar__nav-link" role="listitem">Accesibilidad</button>
+      </div>
+
+      <!-- Hamburger (tablet/mobile) -->
+      <button
+        class="navbar__hamburger"
+        id="hamburger-btn"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+        <span class="navbar__hamburger-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile dropdown menu -->
+    <div class="navbar__mobile-menu" id="mobile-menu" role="list">
+      <button class="navbar__mobile-link" role="listitem">Conceptos</button>
+      <button class="navbar__mobile-link" role="listitem">Laboratorio</button>
+      <button class="navbar__mobile-link" role="listitem">Análisis</button>
+      <button class="navbar__mobile-link" role="listitem">Accesibilidad</button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       PAGE BODY
+  ============================================================ -->
+  <main class="page">
+
+    <!-- HERO SECTION -->
+    <section class="hero" aria-label="Hero">
+      <h1 class="hero__title">Human Factors Lab</h1>
+      <p class="hero__subtitle">Interacción humano-máquina aplicada a videojuegos</p>
+      <div class="hero__buttons">
+        <a href="#" class="btn btn--cyan">Explorar conceptos</a>
+        <a href="#" class="btn btn--outline-cyan">Ir al laboratorio</a>
+      </div>
+    </section>
+
+    <!-- CONCEPTOS CLAVE SECTION -->
+    <section class="section" id="conceptos" aria-labelledby="conceptos-title">
+      <h2 class="section__title" id="conceptos-title">Conceptos Clave</h2>
+      <div class="card-grid">
+
+        <!-- Card: Ley de Fitts -->
+        <article class="card card--cyan">
+          <div class="card__icon card__icon--cyan" aria-hidden="true"></div>
+          <h3 class="card__title">Ley de Fitts</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--cyan">Explorar</a>
+        </article>
+
+        <!-- Card: Ley de Hick -->
+        <article class="card card--cyan">
+          <div class="card__icon card__icon--cyan" aria-hidden="true"></div>
+          <h3 class="card__title">Ley de Hick</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--cyan">Explorar</a>
+        </article>
+
+        <!-- Card: Reglas de Murch -->
+        <article class="card card--cyan">
+          <div class="card__icon card__icon--cyan" aria-hidden="true"></div>
+          <h3 class="card__title">Reglas de Murch</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--cyan">Explorar</a>
+        </article>
+
+        <!-- Card: Teoría del color -->
+        <article class="card card--cyan">
+          <div class="card__icon card__icon--cyan" aria-hidden="true"></div>
+          <h3 class="card__title">Teoría del color</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--cyan">Explorar</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LABORATORIO SECTION -->
+    <section class="section" id="laboratorio" aria-labelledby="laboratorio-title">
+      <h2 class="section__title" id="laboratorio-title">Laboratorio</h2>
+      <div class="card-grid">
+
+        <!-- Card: Test de Fitts -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Test de Fitts</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+        <!-- Card: Test de Hick -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Test de Hick</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+        <!-- Card: Simulador de contraste -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Simulador de contraste</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ANÁLISIS SECTION -->
+    <section class="section" id="analisis" aria-labelledby="analisis-title">
+      <h2 class="section__title" id="analisis-title">Análisis</h2>
+      <div class="card-grid">
+
+        <!-- Card: HUD de shooter sobrecargado -->
+        <article class="card card--warning">
+          <div class="card__icon card__icon--warning" aria-hidden="true"></div>
+          <h3 class="card__title card__title--wrap">HUD de shooter sobrecargado</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--warning">Explorar</a>
+        </article>
+
+        <!-- Card: Menú con demasiadas opciones -->
+        <article class="card card--warning">
+          <div class="card__icon card__icon--warning" aria-hidden="true"></div>
+          <h3 class="card__title card__title--wrap">Menú con demasiadas opciones</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--warning">Explorar</a>
+        </article>
+
+        <!-- Card: Contraste insuficiente en UI -->
+        <article class="card card--warning">
+          <div class="card__icon card__icon--warning" aria-hidden="true"></div>
+          <h3 class="card__title card__title--wrap">Contraste insuficiente en UI</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--warning">Explorar</a>
+        </article>
+
+        <!-- Card: Problemas de selección (Fitts mal aplicado) -->
+        <article class="card card--warning">
+          <div class="card__icon card__icon--warning" aria-hidden="true"></div>
+          <h3 class="card__title card__title--wrap">Problemas de selección</h3>
+          <p class="card__desc">(Fitts mal aplicado)</p>
+          <a href="#" class="card__btn card__btn--warning">Explorar</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ACCESIBILIDAD SECTION -->
+    <section class="section" id="accesibilidad" aria-labelledby="accesibilidad-title">
+      <h2 class="section__title" id="accesibilidad-title">Accesibilidad</h2>
+      <div class="card-grid">
+
+        <!-- Card: Test de Fitts -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Test de Fitts</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+        <!-- Card: Test de Hick -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Test de Hick</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+        <!-- Card: Simulador de contraste -->
+        <article class="card card--magenta">
+          <div class="card__icon card__icon--magenta" aria-hidden="true"></div>
+          <h3 class="card__title">Simulador de contraste</h3>
+          <p class="card__desc">El tiempo para alcanzar un objetivo depende de su tamaño y distancia.</p>
+          <a href="#" class="card__btn card__btn--magenta">Explorar</a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const hamburger = document.getElementById('hamburger-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      hamburger.addEventListener('click', function () {
+        const isOpen = mobileMenu.classList.toggle('is-open');
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+        hamburger.setAttribute(
+          'aria-label',
+          isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'
+        );
+      });
+
+      // Close menu when a mobile link is clicked
+      mobileMenu.querySelectorAll('.navbar__mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          mobileMenu.classList.remove('is-open');
+          hamburger.setAttribute('aria-expanded', 'false');
+          hamburger.setAttribute('aria-label', 'Abrir menú de navegación');
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
