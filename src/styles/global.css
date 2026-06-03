@@ -48,6 +48,13 @@ body {
   min-height: 100vh;
 }
 
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg-primary);
+}
+
 a {
   text-decoration: none;
   color: inherit;
@@ -76,9 +83,6 @@ button {
   align-items: center;
   padding: 0 var(--space-80);
   gap: var(--space-10);
-  position: sticky;
-  top: 0;
-  z-index: 100;
   margin: 0;
 }
 
@@ -280,6 +284,7 @@ button {
   min-height: 800px;
   padding: var(--space-10) var(--space-80);
   overflow: hidden;
+  scroll-margin-top: 110px;
 }
 
 .section__title {
@@ -515,4 +520,75 @@ button {
   .card__title {
     white-space: normal;
   }
+}
+
+.scroll-top-btn {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+
+  width: 56px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  z-index: 1000;
+
+  text-decoration: none;
+}
+
+.detail-page {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 120px 40px;
+	display: flex;
+	flex-direction: column;
+	gap: 64px;
+}
+
+.detail-hero {
+	display: flex;
+	gap: 40px;
+	align-items: center;
+}
+
+.detail-hero__icon {
+	width: 120px;
+	height: 120px;
+	border-radius: 16px;
+	background: var(--color-accent-cyan);
+	flex-shrink: 0;
+}
+
+.detail-hero__content {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.detail-hero__title {
+	font-size: 56px;
+}
+
+.detail-content {
+	display: flex;
+	flex-direction: column;
+	gap: 32px;
+}
+
+.detail-block {
+	padding: 32px;
+	border: 1px solid var(--color-border-cyan);
+	border-radius: 12px;
+	background: var(--color-bg-panel);
+}
+
+.detail-actions {
+	display: flex;
+	gap: 16px;
+	flex-wrap: wrap;
 }

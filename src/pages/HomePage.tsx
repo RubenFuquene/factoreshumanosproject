@@ -1,14 +1,32 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { concepts } from "../constants/content";
+
 function HomePage() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+        setShowScrollTop(window.scrollY > 500);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+        window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
   return (
     <>
-      <section className="hero" aria-label="Hero">
+      <section id="inicio" className="hero" aria-label="Hero">
         <h1 className="hero__title">Human Factors Lab</h1>
         <p className="hero__subtitle">Interaccion humano-maquina aplicada a videojuegos</p>
         <div className="hero__buttons">
-          <a href="#" className="btn btn--cyan">
+          <a href="#conceptos" className="btn btn--cyan">
             Explorar conceptos
           </a>
-          <a href="#" className="btn btn--outline-cyan">
+          <a href="#laboratorio" className="btn btn--outline-cyan">
             Ir al laboratorio
           </a>
         </div>
@@ -19,49 +37,16 @@ function HomePage() {
           Conceptos Clave
         </h2>
         <div className="card-grid">
-          <article className="card card--cyan">
-            <div className="card__icon card__icon--cyan" aria-hidden="true"></div>
-            <h3 className="card__title">Ley de Fitts</h3>
-            <p className="card__desc">
-              El tiempo para alcanzar un objetivo depende de su tamano y distancia.
-            </p>
-            <a href="#" className="card__btn card__btn--cyan">
-              Explorar
-            </a>
-          </article>
-
-          <article className="card card--cyan">
-            <div className="card__icon card__icon--cyan" aria-hidden="true"></div>
-            <h3 className="card__title">Ley de Hick</h3>
-            <p className="card__desc">
-              El tiempo para alcanzar un objetivo depende de su tamano y distancia.
-            </p>
-            <a href="#" className="card__btn card__btn--cyan">
-              Explorar
-            </a>
-          </article>
-
-          <article className="card card--cyan">
-            <div className="card__icon card__icon--cyan" aria-hidden="true"></div>
-            <h3 className="card__title">Reglas de Murch</h3>
-            <p className="card__desc">
-              El tiempo para alcanzar un objetivo depende de su tamano y distancia.
-            </p>
-            <a href="#" className="card__btn card__btn--cyan">
-              Explorar
-            </a>
-          </article>
-
-          <article className="card card--cyan">
-            <div className="card__icon card__icon--cyan" aria-hidden="true"></div>
-            <h3 className="card__title">Teoria del color</h3>
-            <p className="card__desc">
-              El tiempo para alcanzar un objetivo depende de su tamano y distancia.
-            </p>
-            <a href="#" className="card__btn card__btn--cyan">
-              Explorar
-            </a>
-          </article>
+          {concepts.map((concept) => (
+            <article className="card card--cyan" key={concept.slug}>
+              <div className="card__icon card__icon--cyan" aria-hidden="true"></div>
+              <h3 className="card__title">{concept.title}</h3>
+              <p className="card__desc">{concept.shortDescription}</p>
+              <Link to={`/conceptos/${concept.slug}`} className="card__btn card__btn--cyan">
+                Explorar
+              </Link>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -193,6 +178,15 @@ function HomePage() {
           </article>
         </div>
       </section>
+      {showScrollTop && (
+        <a
+            href="#inicio"
+            className="btn btn--cyan scroll-top-btn"
+            aria-label="Volver al inicio"
+        >
+            ↑
+        </a>
+      )}
     </>
   );
 }
